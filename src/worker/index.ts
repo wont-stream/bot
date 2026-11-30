@@ -7,6 +7,9 @@ import {
 } from "discord-api-types/v10";
 import type { Env } from "./types";
 
+// Durable Objects MUST be exported from the entry file.
+export { GameRoom } from "./games/room";
+
 async function verifyDiscordRequest(request: WorkerRequest, env: Env): Promise<{ isValid: boolean; interaction?: APIInteraction }> {
     const signature = request.headers.get('x-signature-ed25519');
     const timestamp = request.headers.get('x-signature-timestamp');
@@ -53,8 +56,20 @@ export default {
                     const { execute } = await import('./commands/utility');
                     return await execute(interaction, context);
                 }
+                case 'games': {
+                    const { execute } = await import('./commands/games');
+                    return await execute(interaction, context);
+                }
                 default:
                     return Response.json({ error: 'Unknown command' }, { status: 400 });
+            }
+        }
+
+        // Game buttons. Custom ids look like `g:<game id>:<action>`.
+        if (interaction.type === InteractionType.MessageComponent) {
+            if (interaction.data.custom_id.startsWith('g:')) {
+                const { clickGame } = await import('./games/start');
+                return await clickGame(interaction, { env, waitUntil: (promise) => ctx.waitUntil(promise) });
             }
         }
 

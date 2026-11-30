@@ -1,0 +1,20 @@
+{
+	// Adjust `name` and `bucket_name` to yours. If you already have a wrangler config,
+	// copy the `durable_objects`, `migrations`, and `r2_buckets` blocks into it.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "bot",
+	"main": "src/worker/index.ts",
+	"compatibility_date": "2026-11-01",
+
+	// One GameRoom per game. SQLite storage works on the free plan.
+	"durable_objects": {
+		"bindings": [{ "name": "GAMES", "class_name": "GameRoom" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom"] }],
+
+	// Audio for `/fun song`.
+	"r2_buckets": [{ "binding": "AUDIO", "bucket_name": "bot-audio" }]
+
+	// Secrets (set with `wrangler secret put <NAME>`):
+	//   DISCORD_PUBLIC_KEY, DISCORD_TOKEN, NONCE_SECRET
+}
