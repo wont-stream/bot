@@ -1,10 +1,10 @@
-import {
-    InteractionResponseType,
-    type APIApplicationCommandInteraction,
-} from "discord-api-types/v10";
 import { EmbedBuilder, type SlashCommandBuilder } from "@discordjs/builders";
-import { WorkerCommandOptions } from "../../utility/options";
+import {
+	type APIApplicationCommandInteraction,
+	InteractionResponseType,
+} from "discord-api-types/v10";
 import { getResp } from "../../../util/8ball";
+import { WorkerCommandOptions } from "../../utility/options";
 
 export const addSubcommand = (data: SlashCommandBuilder) => {
 	data.addSubcommand((cmd) =>
@@ -21,23 +21,23 @@ export const addSubcommand = (data: SlashCommandBuilder) => {
 };
 
 export const execute = async (
-    interaction: APIApplicationCommandInteraction,
+	interaction: APIApplicationCommandInteraction,
 ): Promise<Response> => {
-    const options = new WorkerCommandOptions(interaction);
-    const question = options.getString("question", true);
-    const response = getResp(question);
+	const options = new WorkerCommandOptions(interaction);
+	const question = options.getString("question", true);
+	const response = getResp(question);
 
-    const embed = new EmbedBuilder()
-        .setAuthor({
-            name: "The results are in 👀",
-        })
-        .setDescription(`🎱 **${question}**\n\n🔮 **${response}**`)
-        .setTimestamp();
+	const embed = new EmbedBuilder()
+		.setAuthor({
+			name: "The results are in 👀",
+		})
+		.setDescription(`🎱 **${question}**\n\n🔮 **${response}**`)
+		.setTimestamp();
 
-    return Response.json({
-        type: InteractionResponseType.ChannelMessageWithSource,
-        data: {
-            embeds: [embed.toJSON()],
-        },
-    });
+	return Response.json({
+		type: InteractionResponseType.ChannelMessageWithSource,
+		data: {
+			embeds: [embed.toJSON()],
+		},
+	});
 };
