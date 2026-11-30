@@ -2,7 +2,7 @@
 	// Adjust `name` and `bucket_name` to yours. If you already have a wrangler config,
 	// copy the `durable_objects`, `migrations`, and `r2_buckets` blocks into it.
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "bot",
+	"name": "urc",
 	"main": "src/worker/index.ts",
 	"compatibility_date": "2026-11-01",
 
