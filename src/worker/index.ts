@@ -5,10 +5,7 @@ import {
   InteractionType,
   type APIInteraction,
 } from "discord-api-types/v10";
-
-interface Env {
-    DISCORD_PUBLIC_KEY: string;
-}
+import type { Env } from "./types";
 
 async function verifyDiscordRequest(request: WorkerRequest, env: Env): Promise<{ isValid: boolean; interaction?: APIInteraction }> {
     const signature = request.headers.get('x-signature-ed25519');
@@ -28,7 +25,7 @@ async function verifyDiscordRequest(request: WorkerRequest, env: Env): Promise<{
 }
 
 export default {
-    async fetch(request: WorkerRequest, env: Env, _ctx: ExecutionContext): Promise<Response> {
+    async fetch(request: WorkerRequest, env: Env, ctx: ExecutionContext): Promise<Response> {
         if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
         if (!request.headers.get('content-type')?.includes('application/json')) return new Response('Bad request content type.', { status: 400 });
         const url = new URL(request.url);
@@ -46,10 +43,15 @@ export default {
         }
 
         if (interaction.type === InteractionType.ApplicationCommand) {
+            const context = { env, waitUntil: (promise: Promise<unknown>) => ctx.waitUntil(promise) };
             switch (interaction.data.name) {
                 case 'fun': {
                     const { execute } = await import('./commands/fun');
-                    return await execute(interaction);
+                    return await execute(interaction, context);
+                }
+                case 'utility': {
+                    const { execute } = await import('./commands/utility');
+                    return await execute(interaction, context);
                 }
                 default:
                     return Response.json({ error: 'Unknown command' }, { status: 400 });
