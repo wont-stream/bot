@@ -1,6 +1,6 @@
 import { EmbedBuilder, type SlashCommandBuilder } from "@discordjs/builders";
 import type { APIApplicationCommandInteraction } from "discord-api-types/v10";
-import { getTimezoneTimestamps } from "../../../util/getTimezoneTimestamps";
+import { getTimezoneTimestamps } from "../../utility/getTimezoneTimestamps";
 import type { CommandContext } from "../../types";
 import { customAvatarUrl, userMention } from "../../utility/discord";
 import { WorkerCommandOptions } from "../../utility/options";

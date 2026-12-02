@@ -3,7 +3,7 @@ import {
 	type APIApplicationCommandInteraction,
 	InteractionResponseType,
 } from "discord-api-types/v10";
-import { getResp } from "../../../util/8ball";
+import { getResp } from "../../utility/8ball";
 import { WorkerCommandOptions } from "../../utility/options";
 
 export const addSubcommand = (data: SlashCommandBuilder) => {
