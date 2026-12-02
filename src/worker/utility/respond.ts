@@ -64,7 +64,15 @@ const editOriginal = async (
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify(body),
 		});
-		if (res.status !== 404) return;
+		if (res.status !== 404) {
+			if (!res.ok)
+				console.error(
+					"Editing the reply failed:",
+					res.status,
+					await res.text(),
+				);
+			return;
+		}
 		await sleep(250 * (attempt + 1));
 	}
 };
@@ -81,7 +89,10 @@ export const deferred = (
 ) => {
 	waitUntil(
 		work()
-			.catch((): MessageBody => ({ embeds: [somethingWentWrong().toJSON()] }))
+			.catch((error): MessageBody => {
+				console.error("Deferred command failed:", error);
+				return { embeds: [somethingWentWrong().toJSON()] };
+			})
 			.then((body) => editOriginal(interaction, body)),
 	);
 

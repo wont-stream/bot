@@ -13,8 +13,27 @@
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom"] }],
 
 	// Audio for `/fun song`.
-	"r2_buckets": [{ "binding": "AUDIO", "bucket_name": "bot-audio" }]
+	"r2_buckets": [{ "binding": "AUDIO", "bucket_name": "bot-audio" }],
 
+	"placement": {
+		"mode": "smart"
+	},
+	"observability": {
+		"enabled": true,
+		"issues": {
+			"enabled": true
+		},
+		"logs": {
+			"enabled": true
+		},
+		"traces": {
+			"enabled": true
+		}
+	},
 	// Secrets (set with `wrangler secret put <NAME>`):
 	//   DISCORD_PUBLIC_KEY, DISCORD_TOKEN, NONCE_SECRET
+
+	"vars": {
+		"DISCORD_PUBLIC_KEY": "ffd172075f43b59964cdb27b705d36b3334b6a966ff63392f154d68622d62961"
+	}
 }

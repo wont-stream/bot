@@ -1,14 +1,8 @@
 import { EmbedBuilder, type SlashCommandBuilder } from "@discordjs/builders";
 import type { APIApplicationCommandInteraction } from "discord-api-types/v10";
 import type { CommandContext } from "../../types";
-import { botFetch } from "../../utility/discord";
 import { deferred, embedReply, guildOnly } from "../../utility/respond";
-
-interface DisplayNameStyles {
-	font_id: number;
-	effect_id: number;
-	colors: number[];
-}
+import { applyStyle, type DisplayNameStyles } from "../../utility/style";
 
 export const addSubcommand = (data: SlashCommandBuilder) => {
 	data.addSubcommand((cmd) =>
@@ -31,26 +25,10 @@ export const execute = async (
 		interaction,
 		context,
 		async () => {
-			const res = await botFetch(
-				context.env,
-				`/guilds/${guildId}/members/@me`,
-				{
-					method: "PATCH",
-					body: JSON.stringify({
-						display_name_font_id: 10,
-						display_name_effect_id: 3,
-						display_name_colors: [16777215],
-					}),
-				},
-			);
-
-			const payload = res.ok
-				? (
-						(await res.json()) as {
-							display_name_styles: DisplayNameStyles | null;
-						}
-					).display_name_styles
-				: { status: res.status, error: await res.text() };
+			const result = await applyStyle(context.env, guildId);
+			const payload = result.ok
+				? result.styles
+				: { status: result.status, error: result.error };
 
 			const embed = new EmbedBuilder()
 				.setTitle("Something went wrong!")
@@ -59,7 +37,7 @@ export const execute = async (
 				);
 
 			const styles = payload as Partial<DisplayNameStyles> | null;
-			if (res.ok && styles?.colors && styles.effect_id && styles.font_id) {
+			if (result.ok && styles?.colors && styles.effect_id && styles.font_id) {
 				embed.setTitle(null).setDescription("Done!");
 			}
 
