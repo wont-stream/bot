@@ -1,5 +1,6 @@
 import type {
 	DurableObjectNamespace,
+	Fetcher,
 	R2Bucket,
 } from "@cloudflare/workers-types";
 
@@ -11,6 +12,8 @@ export interface Env {
 	NONCE_SECRET: string;
 	/** One Durable Object per game. REQUIRED for `/games`. */
 	GAMES: DurableObjectNamespace;
+	/** The website in `public/`. REQUIRED for the website. */
+	ASSETS: Fetcher;
 	/** R2 bucket holding the `.opus` files. REQUIRED for `/fun song`. */
 	AUDIO: R2Bucket;
 }

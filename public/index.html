@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unstable Release Channel</title>
+<meta name="description" content="Slash commands and games for Discord. Add it to a server, or to your own account to use it in DMs and group chats too.">
+<meta name="theme-color" content="#1e1f22">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unstable Release Channel">
+<meta property="og:title" content="Unstable Release Channel">
+<meta property="og:description" content="Slash commands and games for Discord. Add it to a server, or to your own account to use it in DMs and group chats too.">
+<meta property="og:image" content="https://ipv4.army/pfp.png">
+<link rel="icon" href="https://ipv4.army/pfp.png">
+<script>try{let t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"&&t!=="onyx")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(_e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/site.js"></script>
+<script type="module" src="/home.js"></script>
+<script defer src="https://insight.ipv4.army/script.js?siteId=24c9f5b5-46ca-45db-85aa-1fd6b0d6c8c4"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="/"><img data-bot-avatar src="https://ipv4.army/pfp.png" alt="" width="36" height="36"><span data-bot-name>Unstable Release Channel</span></a>
+<nav class="nav" aria-label="Main">
+<a href="/#commands">Commands</a>
+<a href="/#games">Games</a>
+<a href="/terms">Terms</a>
+<a href="/privacy">Privacy</a>
+</nav>
+<button class="icon-btn" id="theme" type="button" aria-label="Change theme"><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg><svg class="i-onyx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z"/></svg></button>
+<a class="btn btn-primary" data-install="guild" href="/" hidden>Add to Discord</a>
+</div>
+</header>
+<main id="main">
+
+<section class="wrap hero" aria-labelledby="hero-title">
+<div>
+<h1 id="hero-title">Commands, games, and a little chaos for any chat.</h1>
+<p class="lead">Add Unstable Release Channel to a server, or to your own account so its commands also work in DMs and group chats.</p>
+<div class="cta">
+<a class="btn btn-primary btn-lg" data-install="guild" href="/" aria-disabled="true">Add to server</a>
+<a class="btn btn-secondary btn-lg" data-install="user" href="/" aria-disabled="true">Add to your account</a>
+</div>
+<p class="cta-note" id="cta-note" hidden>Install links are unavailable right now. Reload the page to try again.</p>
+<ul class="presence" id="presence" aria-label="Bot statistics" aria-live="polite"></ul>
+</div>
+
+<section class="window" id="playground" aria-labelledby="pg-title">
+<div class="win-top">
+<span class="hash" aria-hidden="true">#</span>
+<h2 id="pg-title">playground</h2>
+<span class="topic">A practice channel. Commands run in your browser, not on Discord.</span>
+</div>
+<div class="chat" id="chat" role="log" aria-live="polite" aria-label="Chat messages"></div>
+<div class="composer">
+<section class="suggest" id="suggest" aria-label="Try a command"></section>
+<div class="box-wrap">
+<div class="picker" id="picker" role="listbox" aria-label="Commands" hidden></div>
+<form class="box" id="compose" autocomplete="off">
+<span class="pill" id="pill" hidden></span>
+<span id="opts" class="opts" style="display:contents"></span>
+<input class="main" id="main-input" type="text" role="combobox" aria-expanded="false" aria-controls="picker" aria-autocomplete="list" aria-label="Message the playground. Type a slash to see commands." placeholder="Type / to run a command" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+<button class="send" type="submit" aria-label="Send"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+</form>
+</div>
+<p class="hint" id="hint" aria-live="polite"></p>
+</div>
+<noscript><p class="chat-empty">The playground needs JavaScript. The command list below works without it once the page loads.</p></noscript>
+</section>
+</section>
+
+<section class="section" aria-labelledby="why-title">
+<div class="wrap">
+<div class="section-head"><h2 id="why-title">Made for how people use Discord</h2></div>
+<div class="facts">
+<div class="fact">
+<div class="fact-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></div>
+<h3>Install it your way</h3>
+<p>Add it to a server so everyone can use it. Add it to your account and the commands follow you into DMs, group chats, and other servers.</p>
+</div>
+<div class="fact">
+<div class="fact-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+<h3>It reads commands, not chats</h3>
+<p>The bot only receives the commands you run and the buttons you press. It does not read your messages.</p>
+</div>
+<div class="fact">
+<div class="fact-icon"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></div>
+<h3>Games clean up after themselves</h3>
+<p>A game exists only while you play it. When it ends or times out, its data is deleted.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section section-alt" id="commands" aria-labelledby="cmd-title">
+<div class="wrap">
+<div class="section-head">
+<h2 id="cmd-title">Every command</h2>
+<p>Click a command to copy it, then paste it in Discord.</p>
+</div>
+<div class="tools">
+<label class="search"><span class="sr">Search commands</span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="search" type="search" placeholder="Search commands" autocomplete="off"></label>
+<fieldset class="tabs" id="tabs" aria-label="Filter by group">
+<button class="tab" type="button" data-group="" aria-pressed="true">All</button>
+<button class="tab" type="button" data-group="fun" aria-pressed="false">Fun</button>
+<button class="tab" type="button" data-group="utility" aria-pressed="false">Utility</button>
+<button class="tab" type="button" data-group="games" aria-pressed="false">Games</button>
+</fieldset>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<ul class="cmds" id="cmds"><li class="empty">Loading commands…</li></ul>
+</div>
+</section>
+
+<section class="section" id="games" aria-labelledby="games-title">
+<div class="wrap">
+<div class="section-head">
+<h2 id="games-title">Games that live in the chat</h2>
+<p>Buttons do the playing. A game ends after a minute without a move, or two minutes for solo games.</p>
+</div>
+<div class="games" id="games-grid"></div>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+<div class="wrap foot-in">
+<div>
+<p>Unstable Release Channel is an independent project. Discord is a trademark of Discord Inc. This site is not affiliated with or endorsed by Discord.</p>
+</div>
+<nav aria-label="Footer">
+<a href="/terms">Terms of Service</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="https://status.ipv4.army">Status</a>
+</nav>
+</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

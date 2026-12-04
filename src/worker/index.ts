@@ -9,6 +9,7 @@ import {
 } from "discord-api-types/v10";
 import { verifyKey } from "discord-interactions";
 import { receiveWebhookEvent } from "./events";
+import { handleApi } from "./site/api";
 import type { Env } from "./types";
 
 // Durable Objects MUST be exported from the entry file.
@@ -38,15 +39,26 @@ export default {
 		env: Env,
 		ctx: ExecutionContext,
 	): Promise<Response> {
+		const url = new URL(request.url);
+
+		// The website's API.
+		const api = await handleApi(
+			request as unknown as Request,
+			env,
+			url.pathname,
+		);
+		if (api) return api;
+
+		// Everything except the two Discord endpoints is the website (`public/`).
+		if (url.pathname !== "/interactions" && url.pathname !== "/events")
+			return (await env.ASSETS.fetch(request)) as unknown as Response;
+
+		// `/interactions` is the Interactions Endpoint URL.
+		// `/events` is the Webhook Events URL.
 		if (request.method !== "POST")
 			return new Response("Method not allowed", { status: 405 });
 		if (!request.headers.get("content-type")?.includes("application/json"))
 			return new Response("Bad request content type.", { status: 400 });
-		const url = new URL(request.url);
-		// `/interactions` is the Interactions Endpoint URL.
-		// `/events` is the Webhook Events URL.
-		if (url.pathname !== "/interactions" && url.pathname !== "/events")
-			return new Response("Not found", { status: 404 });
 
 		const body = await verifyDiscordRequest(request, env);
 		if (body === null) {

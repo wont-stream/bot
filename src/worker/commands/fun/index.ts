@@ -5,26 +5,7 @@ import {
 } from "discord-api-types/v10";
 import type { CommandContext } from "../../types";
 import { WorkerCommandOptions } from "../../utility/options";
-
-type Subcommand = {
-	execute: (
-		interaction: APIApplicationCommandInteraction,
-		context: CommandContext,
-	) => Promise<Response>;
-};
-
-const subcommands: Record<string, () => Promise<Subcommand>> = {
-	"8ball": () => import("./8ball"),
-	choose: () => import("./choose"),
-	coinflip: () => import("./coinflip"),
-	commit: () => import("./commit"),
-	decision: () => import("./decision"),
-	isgay: () => import("./isgay"),
-	rate: () => import("./rate"),
-	roll: () => import("./roll"),
-	ship: () => import("./ship"),
-	song: () => import("./song"),
-};
+import { fun as subcommands } from "../registry";
 
 export async function execute(
 	interaction: APIApplicationCommandInteraction,

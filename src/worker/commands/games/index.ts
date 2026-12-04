@@ -5,23 +5,7 @@ import {
 } from "discord-api-types/v10";
 import type { CommandContext } from "../../types";
 import { WorkerCommandOptions } from "../../utility/options";
-
-type Subcommand = {
-	execute: (
-		interaction: APIApplicationCommandInteraction,
-		context: CommandContext,
-	) => Promise<Response>;
-};
-
-const subcommands: Record<string, () => Promise<Subcommand>> = {
-	"2048": () => import("./2048"),
-	connectfour: () => import("./connectfour"),
-	flood: () => import("./flood"),
-	memorymatcher: () => import("./memorymatcher"),
-	minesweeper: () => import("./minesweeper"),
-	rockpaperscissors: () => import("./rockpaperscissors"),
-	tictactoe: () => import("./tictactoe"),
-};
+import { games as subcommands } from "../registry";
 
 export async function execute(
 	interaction: APIApplicationCommandInteraction,

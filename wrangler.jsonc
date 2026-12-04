@@ -5,16 +5,36 @@
 	"name": "urc",
 	"main": "src/worker/index.ts",
 	"compatibility_date": "2026-11-01",
-
+	// The website. Files in ./public are served for free. The Worker runs first only for
+	// the API and the two Discord endpoints. Unknown pages get public/404.html.
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		"run_worker_first": ["/api/*", "/interactions", "/events"]
+	},
 	// One GameRoom per game. SQLite storage works on the free plan.
 	"durable_objects": {
-		"bindings": [{ "name": "GAMES", "class_name": "GameRoom" }]
+		"bindings": [
+			{
+				"name": "GAMES",
+				"class_name": "GameRoom"
+			}
+		]
 	},
-	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom"] }],
-
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["GameRoom"]
+		}
+	],
 	// Audio for `/fun song`.
-	"r2_buckets": [{ "binding": "AUDIO", "bucket_name": "bot-audio" }],
-
+	"r2_buckets": [
+		{
+			"binding": "AUDIO",
+			"bucket_name": "bot-audio"
+		}
+	],
 	"placement": {
 		"mode": "smart"
 	},
@@ -32,7 +52,6 @@
 	},
 	// Secrets (set with `wrangler secret put <NAME>`):
 	//   DISCORD_PUBLIC_KEY, DISCORD_TOKEN, NONCE_SECRET
-
 	"vars": {
 		"DISCORD_PUBLIC_KEY": "ffd172075f43b59964cdb27b705d36b3334b6a966ff63392f154d68622d62961"
 	}
