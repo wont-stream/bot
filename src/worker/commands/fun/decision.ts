@@ -1,9 +1,9 @@
 import { EmbedBuilder, type SlashCommandBuilder } from "@discordjs/builders";
 import type { APIApplicationCommandInteraction } from "discord-api-types/v10";
 import type { CommandContext } from "../../types";
+import { getResp } from "../../utility/8ball";
 import { WorkerCommandOptions } from "../../utility/options";
 import { deferred } from "../../utility/respond";
-import { getResp } from "../../utility/8ball";
 
 type Answer = "yes" | "no" | "maybe";
 

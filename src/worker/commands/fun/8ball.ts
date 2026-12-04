@@ -29,7 +29,7 @@ export const execute = async (
 
 	const embed = new EmbedBuilder()
 		.setAuthor({
-			name: "The results are in 👀",	
+			name: "The results are in 👀",
 		})
 		.setDescription(`🎱 **${question}**\n\n🔮 **${response}**`)
 		.setTimestamp();

@@ -6,15 +6,37 @@ export const getResp = (question: string, type: ResponseType) => {
 	const normalized = question.toLowerCase().trim();
 
 	const positiveWords = [
-		"will", "can", "good", "success", "win", "work",
-		"love", "happy", "pass", "yes", "best", "better",
-		"help", "lucky",
+		"will",
+		"can",
+		"good",
+		"success",
+		"win",
+		"work",
+		"love",
+		"happy",
+		"pass",
+		"yes",
+		"best",
+		"better",
+		"help",
+		"lucky",
 	];
 
 	const negativeWords = [
-		"fail", "bad", "lose", "hate", "break", "wrong",
-		"awful", "terrible", "no", "worst", "worse",
-		"dead", "ruin", "failed",
+		"fail",
+		"bad",
+		"lose",
+		"hate",
+		"break",
+		"wrong",
+		"awful",
+		"terrible",
+		"no",
+		"worst",
+		"worse",
+		"dead",
+		"ruin",
+		"failed",
 	];
 
 	const positive = positiveWords.filter((word) =>

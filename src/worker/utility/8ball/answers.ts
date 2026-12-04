@@ -50,4 +50,4 @@ export const decisions = [
 	{ text: "yes", weight: 10, sentiment: "positive" },
 	{ text: "no", weight: 10, sentiment: "negative" },
 	{ text: "maybe", weight: 1, sentiment: "neutral" },
-]
+];
