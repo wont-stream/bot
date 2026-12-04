@@ -45,3 +45,9 @@ export const answers = [
 	{ text: "The answer is no", weight: 2 },
 	{ text: "Dream on", weight: 1 },
 ];
+
+export const decisions = [
+	{ text: "yes", weight: 10 },
+	{ text: "no", weight: 3 },
+	{ text: "maybe", weight: 5 },
+]

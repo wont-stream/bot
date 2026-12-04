@@ -1,6 +1,6 @@
-import { answers } from "./answers";
+import { answers, decisions } from "./answers";
 
-export const getResp = (question: string) => {
+export const getResp = (question: string, type: "8ball" | "decision") => {
 	const normalized = question.toLowerCase().trim();
 
 	// Words that suggest a positive/hopeful question.
@@ -61,7 +61,7 @@ export const getResp = (question: string) => {
 	// Convert the signed 32-bit hash into 0–1.
 	const random = Math.abs(hash) / 2_147_483_647;
 
-	const weightedAnswers = answers.map((answer) => {
+	const weightedAnswers = (type === "8ball" ? answers : decisions).map((answer) => {
 		let weight = answer.weight;
 
 		if (bias > 0 && answer.weight > 5) {

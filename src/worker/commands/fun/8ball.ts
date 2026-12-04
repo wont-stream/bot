@@ -25,11 +25,11 @@ export const execute = async (
 ): Promise<Response> => {
 	const options = new WorkerCommandOptions(interaction);
 	const question = options.getString("question", true);
-	const response = getResp(question);
+	const response = getResp(question, "8ball");
 
 	const embed = new EmbedBuilder()
 		.setAuthor({
-			name: "The results are in 👀",
+			name: "The results are in 👀",	
 		})
 		.setDescription(`🎱 **${question}**\n\n🔮 **${response}**`)
 		.setTimestamp();
