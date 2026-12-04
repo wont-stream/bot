@@ -1,56 +1,34 @@
 import { answers, decisions } from "./answers";
 
-export const getResp = (question: string, type: "8ball" | "decision") => {
+type ResponseType = "8ball" | "decision";
+
+export const getResp = (question: string, type: ResponseType) => {
 	const normalized = question.toLowerCase().trim();
 
-	// Words that suggest a positive/hopeful question.
 	const positiveWords = [
-		"will",
-		"can",
-		"good",
-		"success",
-		"win",
-		"work",
-		"love",
-		"happy",
-		"pass",
-		"yes",
-		"best",
-		"better",
-		"help",
-		"lucky",
+		"will", "can", "good", "success", "win", "work",
+		"love", "happy", "pass", "yes", "best", "better",
+		"help", "lucky",
 	];
 
-	// Words that suggest a negative/pessimistic question.
 	const negativeWords = [
-		"fail",
-		"bad",
-		"lose",
-		"hate",
-		"break",
-		"wrong",
-		"awful",
-		"terrible",
-		"no",
-		"worst",
-		"worse",
-		"dead",
-		"ruin",
-		"failed",
+		"fail", "bad", "lose", "hate", "break", "wrong",
+		"awful", "terrible", "no", "worst", "worse",
+		"dead", "ruin", "failed",
 	];
 
-	const positive = positiveWords.reduce(
-		(count, word) => count + (normalized.includes(word) ? 1 : 0),
-		0,
-	);
+	const positive = positiveWords.filter((word) =>
+		normalized.includes(word),
+	).length;
 
-	const negative = negativeWords.reduce(
-		(count, word) => count + (normalized.includes(word) ? 1 : 0),
-		0,
-	);
+	const negative = negativeWords.filter((word) =>
+		normalized.includes(word),
+	).length;
 
 	const bias = positive - negative;
+	const pool = type === "8ball" ? answers : decisions;
 
+	// Generate deterministic randomness from the question.
 	let hash = 0;
 
 	for (let i = 0; i < normalized.length; i++) {
@@ -58,23 +36,35 @@ export const getResp = (question: string, type: "8ball" | "decision") => {
 		hash |= 0;
 	}
 
-	// Convert the signed 32-bit hash into 0–1.
-	const random = Math.abs(hash) / 2_147_483_647;
+	const random = (hash >>> 0) / 4_294_967_296;
 
-	const weightedAnswers = (type === "8ball" ? answers : decisions).map((answer) => {
+	// Apply sentiment-based weighting.
+	const weightedAnswers = pool.map((answer) => {
 		let weight = answer.weight;
 
-		if (bias > 0 && answer.weight > 5) {
-			weight *= 1 + Math.min(bias, 5) * 0.1;
-		}
+		if (bias !== 0) {
+			const strength = Math.min(Math.abs(bias), 5) * 0.15;
 
-		if (bias < 0 && answer.weight < 5) {
-			weight *= 1 + Math.min(Math.abs(bias), 5) * 0.1;
+			if (bias > 0 && answer.sentiment === "positive") {
+				weight *= 1 + strength;
+			}
+
+			if (bias < 0 && answer.sentiment === "negative") {
+				weight *= 1 + strength;
+			}
+
+			if (bias > 0 && answer.sentiment === "negative") {
+				weight *= 1 - strength * 0.5;
+			}
+
+			if (bias < 0 && answer.sentiment === "positive") {
+				weight *= 1 - strength * 0.5;
+			}
 		}
 
 		return {
-			...answer,
-			weight,
+			text: answer.text,
+			weight: Math.max(weight, 0),
 		};
 	});
 
@@ -93,5 +83,5 @@ export const getResp = (question: string, type: "8ball" | "decision") => {
 		}
 	}
 
-	return "You have 7 days left to live.";
+	return weightedAnswers.at(-1)?.text ?? "Unable to decide.";
 };
