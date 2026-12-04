@@ -1,7 +1,6 @@
 import { echo } from "@atums/echo";
 import { ShardingManager } from "discord.js";
 import AutoPoster from "topgg-autoposter";
-import { setManager } from "./web";
 
 const manager = new ShardingManager("./src/bot.ts", {
 	totalShards: "auto",
@@ -30,5 +29,3 @@ manager.on("shardCreate", (shard) => {
 });
 
 await manager.spawn();
-
-setManager(manager);
